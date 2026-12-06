@@ -1,0 +1,43 @@
+(version 1)
+(rule "Minimum annular width 1"
+	(constraint annular_width (min 0.1016mm))
+)
+(rule "Via style 1"
+	(constraint via_diameter (min 0.4064mm) (max 10mm))
+	(constraint hole_size (min 0.2032mm) (max 6.22mm))
+)
+(rule "Minimum clearance 1"
+	(constraint clearance (min 0.127mm))
+)
+(rule "Copper to edge clearance 1"
+	(constraint edge_clearance (min 0.127mm))
+)
+(rule "Minimum connection width 1"
+	(constraint connection_width (min 0.127mm))
+)
+(rule "Copper to hole clearance 1"
+	(constraint hole_clearance (min 0.001mm))
+)
+(rule "DDR width, open board"
+  (condition "A.NetClass == 'DDR' && !A.intersectsArea('BGA_MPU') && !A.intersectsArea('BGA_DRAM')")
+  (constraint track_width (min 7.5mil) (opt 8mil) (max 8.5mil))
+  (constraint clearance (min 14mil)))
+(rule "DDR neckdown in BGAs"
+  (condition "A.NetClass == 'DDR' && (A.intersectsArea('BGA_MPU') || A.intersectsArea('BGA_DRAM'))")
+  (constraint track_width (min 5mil) (opt 5mil))
+  (constraint clearance (min 5mil))
+)
+(rule "DDR diff pairs"
+  (condition "A.NetClass == 'DIFF' || A.inDiffPair('*DDR_CK*') || A.NetClass == 'DDR_DQS' || A.NetClass == 'DDR_CLK'")
+  (constraint diff_pair_gap (min 5mil) (opt 8mil))
+  (constraint diff_pair_uncoupled (max 3mm))
+)
+(rule "DDR diff pairs in BGAs"
+  (condition "(A.NetClass == 'DDR_DQS' || A.NetClass == 'DDR_CLK' || A.inDiffPair('*DDR_*DQS*') || A.inDiffPair('*DDR_CK*')) && (A.intersectsArea('BGA_MPU') || A.intersectsArea('BGA_DRAM'))")
+  (constraint track_width (opt 5mil))
+  (constraint diff_pair_gap (opt 5mil))
+)
+(rule "DDR same byte lane spacing"
+  (condition "A.NetClass == B.NetClass && A.NetClass == 'DDR' && !A.intersectsArea('BGA_MPU') && !A.intersectsArea('BGA_DRAM')")
+  (constraint clearance (min 14mil)))
+

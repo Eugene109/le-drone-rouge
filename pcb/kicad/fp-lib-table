@@ -1,4 +1,4 @@
 (fp_lib_table
 	(version 7)
-	(lib (name "ProPrj_IRI-easyedapro") (type "KiCad") (uri "${KIPRJMOD}/libs/lcsc_import_lib/easyeda2kicad.pretty") (options "") (descr ""))
+	(lib (name "IRIS_V3")(type "KiCad")(uri "${KIPRJMOD}/IRIS_V3.pretty")(options "")(descr "Footprints converted from the EasyEDA Pro project"))
 )

@@ -1,0 +1,70 @@
+(footprint "Pad_e341"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(property "Reference" "REF**"
+		(at 0 0 0)
+		(layer "F.SilkS")
+		(uuid "38d1eeb2-e844-4430-863f-6bc4b4fff6ce")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Value" "Pad_e341"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(uuid "bd82e5ab-02a0-4ff7-b665-80534baeb752")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "0fa67506-38cc-497f-9594-ba11f9b0c5be")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "f7e1c242-c6ca-4e7e-b06a-83573c4eee3b")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(duplicate_pad_numbers_are_jumpers no)
+	(pad "1" smd custom
+		(at 0 0)
+		(size 0.000001 0.000001)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(thermal_bridge_angle 90)
+		(options
+			(clearance outline)
+			(anchor circle)
+		)
+		(primitives
+			(gr_poly
+				(pts
+					(xy 3.2385 3.302) (xy -3.2385 3.302) (xy -3.2385 -3.302) (xy 3.2385 -3.302)
+				)
+				(width 0)
+				(fill yes)
+			)
+		)
+		(uuid "a3a5dc88-32f7-46ff-a05e-cd4aacb0c9f4")
+	)
+	(embedded_fonts no)
+)

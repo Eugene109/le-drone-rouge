@@ -1,0 +1,25 @@
+(version 1)
+# DigiKey DKRed 4-layer manufacturing limits (https://www.digikey.com/en/resources/dkred)
+#   5 mil track / 5 mil space, 8 mil min drill & via hole, 16 mil min via pad,
+#   10 mil min pad, 245 mil max drill, 1 oz copper, 1.6 mm (62 mil) board.
+# DKRed is fabricated by OSH Park; where DigiKey publishes no number, OSH Park 4-layer
+# values are used (https://docs.oshpark.com/services/four-layer/):
+#   4 mil annular ring, 15 mil copper-to-edge, 5 mil hole-to-hole, 4 mil mask web,
+#   3 mil silkscreen line, 10 mil plated-drill to internal copper, no blind/buried vias.
+# Global minimums (clearance, track, via, annular ring, drill, edge, hole-to-hole, mask web)
+# are in Board Setup > Constraints; these rules cover what that page cannot express.
+
+(rule "DKRed max drill 245 mil"
+	(constraint hole_size (max 6.22mm)))
+
+(rule "DKRed min via pad 16 mil"
+	(condition "A.Type == 'Via'")
+	(constraint via_diameter (min 0.4064mm)))
+
+(rule "OSH Park plated drill to inner copper 10 mil"
+	(layer inner)
+	(condition "A.isPlated()")
+	(constraint hole_clearance (min 0.254mm)))
+
+(rule "DKRed min copper to copper 5 mil"
+	(constraint clearance (min 0.127mm)))
